@@ -1,16 +1,12 @@
-extends Node3D
+extends Marker3D
+class_name RoomNode
 
-# --- INSPECTOR FIELDS ---
-# These @export variables tell Godot to create slots in the Inspector.
-# You MUST keep these here so you can assign the neighboring X nodes.
-@export var X1: Node3D
-@export var X2: Node3D
-@export var X3: Node3D
-@export var X4: Node3D
-@export var X5: Node3D
-@export var X6: Node3D
-@export var X7: Node3D
-@export var X8: Node3D
-@export var X9: Node3D
+# Keep this exact name so your existing Inspector assignments stay intact
+@export var connected_rooms: Array[RoomNode] = []
 
-# You can add any other room-specific logic you need below this line.
+func get_valid_neighbors() -> Array[RoomNode]:
+	var valid: Array[RoomNode] = []
+	for room in connected_rooms:
+		if room != null and room != self and not valid.has(room):
+			valid.append(room)
+	return valid

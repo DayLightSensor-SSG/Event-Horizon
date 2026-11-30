@@ -15,8 +15,6 @@ func enter_anchor(anchor: RoomNode, preferred_target: RoomNode = null) -> void:
 	global_position = anchor.global_position
 
 	neighbors = anchor.get_valid_neighbors()
-	print("AT: ", anchor.name, " | Neighbors: ", neighbors.map(func(n): return n.name))
-
 	if neighbors.is_empty():
 		return
 
@@ -29,46 +27,62 @@ func enter_anchor(anchor: RoomNode, preferred_target: RoomNode = null) -> void:
 
 	snap_to_selected()
 
-func _input(event: InputEvent) -> void:
-	if not (event is InputEventKey and event.is_pressed() and not event.is_echo()):
-		return
+# --- Commands Called by the CLI ---
 
-	var key: Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
-
-	if key == KEY_S:
-		if history.is_empty():
-			print("S -> No previous anchor yet")
-		else:
-			var came_from := current_anchor
-			var previous_anchor: RoomNode = history.pop_back()
-			print("S -> Back to: ", previous_anchor.name)
-			enter_anchor(previous_anchor, came_from)
-		return
-
+func cmd_move_forward() -> String:
 	if neighbors.is_empty():
-		return
+		print("ERR: NO PATH FORWARD.")
+		return ""
+	var target: RoomNode = neighbors[selected_index]
+	history.append(current_anchor)
+	if history.size() > 50:
+		history.pop_front()
+	enter_anchor(target)
+	print("MOVED TO %s." % current_anchor.name)
+	return ""
 
-	if key == KEY_D:
-		selected_index = posmod(selected_index + 1, neighbors.size())
-		snap_to_selected()
-		print("D -> Facing: ", neighbors[selected_index].name)
+func cmd_step_back() -> String:
+	if history.is_empty():
+		print("ERR: NO PREVIOUS POSITION.")
+		return ""
+	var came_from: RoomNode = current_anchor
+	var previous_anchor: RoomNode = history.pop_back()
+	enter_anchor(previous_anchor, came_from)
+	print("STEPPED BACK TO %s." % current_anchor.name)
+	return ""
 
-	elif key == KEY_A:
-		selected_index = posmod(selected_index - 1, neighbors.size())
-		snap_to_selected()
-		print("A -> Facing: ", neighbors[selected_index].name)
+func cmd_turn_left() -> String:
+	if neighbors.size() <= 1:
+		return "There is nothing else to examine here."
+	selected_index = posmod(selected_index - 1, neighbors.size())
+	snap_to_selected()
+	print("FACING %s." % neighbors[selected_index].name)
+	return ""
 
-	elif key == KEY_W:
-		var target := neighbors[selected_index]
-		print("W -> Moving to: ", target.name)
-		history.append(current_anchor)
-		if history.size() > 50:
-			history.pop_front()
-		enter_anchor(target)
+func cmd_turn_right() -> String:
+	if neighbors.size() <= 1:
+		return "There is nothing else to examine here."
+	selected_index = posmod(selected_index + 1, neighbors.size())
+	snap_to_selected()
+	print("FACING %s." % neighbors[selected_index].name)
+	return ""
+
+# --- Status Helpers for the CLI Display ---
+
+func get_available_commands() -> Array[String]:
+	var cmds: Array[String] = ["movef", "turnl", "turnr", "moveb"]
+	return cmds
+
+func get_status_line() -> String:
+	var loc: String = str(current_anchor.name) if current_anchor else "UNKNOWN"
+	var facing: String = str(neighbors[selected_index].name) if not neighbors.is_empty() else "NONE"
+	return "LOC: %s  |  TARGET: %s" % [loc, facing]
+
+# --- Spatial Math ---
 
 func snap_to_selected() -> void:
-	var target := neighbors[selected_index]
-	var dir := target.global_position - global_position
+	var target: RoomNode = neighbors[selected_index]
+	var dir: Vector3 = target.global_position - global_position
 	if dir.length_squared() < 0.0001:
 		return
 	if absf(dir.normalized().dot(Vector3.UP)) > 0.999:
@@ -76,20 +90,18 @@ func snap_to_selected() -> void:
 	look_at(target.global_position, Vector3.UP)
 
 func _sort_clockwise(a: RoomNode, b: RoomNode) -> bool:
-	var dir_a := a.global_position - current_anchor.global_position
-	var dir_b := b.global_position - current_anchor.global_position
+	var dir_a: Vector3 = a.global_position - current_anchor.global_position
+	var dir_b: Vector3 = b.global_position - current_anchor.global_position
 	return atan2(dir_a.x, -dir_a.z) < atan2(dir_b.x, -dir_b.z)
 
 func _get_closest_forward_index() -> int:
-	var forward := -global_transform.basis.z
-	var best_index := 0
-	var best_dot := -2.0
-
-	for i in range(neighbors.size()):
-		var dir := (neighbors[i].global_position - current_anchor.global_position).normalized()
-		var dot := forward.dot(dir)
+	var forward: Vector3 = -global_transform.basis.z
+	var best_index: int = 0
+	var best_dot: float = -2.0
+	for i: int in range(neighbors.size()):
+		var dir: Vector3 = (neighbors[i].global_position - current_anchor.global_position).normalized()
+		var dot: float = forward.dot(dir)
 		if dot > best_dot:
 			best_dot = dot
 			best_index = i
-
 	return best_index

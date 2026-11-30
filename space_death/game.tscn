@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cvtsov8ngaueg" path="res://Scrips/RoomNode.gd" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://17bh8eurbrfc" path="res://player.tscn" id="2_e2o6t"]
 [ext_resource type="Texture2D" uid="uid://8fm8l34pwjm" path="res://Textures/Minecraft_missing_texture_block.svg.webp" id="2_feb5d"]
+[ext_resource type="Script" uid="uid://b5qwxuoh3bdmx" path="res://Scrips/TerminalCLI.gd" id="4_fc0e3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_feb5d"]
 albedo_texture = ExtResource("2_feb5d")
@@ -164,3 +165,34 @@ connected_rooms = [NodePath("../X7")]
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Level/X9" unique_id=1606654755]
 material_override = SubResource("StandardMaterial3D_shu7q")
 mesh = SubResource("BoxMesh_wp68m")
+
+[node name="TerminalUI" type="CanvasLayer" parent="." unique_id=901959831 node_paths=PackedStringArray("player")]
+script = ExtResource("4_fc0e3")
+player = NodePath("../Player")
+font_size = 20
+footer_lines = 7
+
+[node name="FooterPanel" type="PanelContainer" parent="TerminalUI" unique_id=1460158121]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBox" type="VBoxContainer" parent="TerminalUI/FooterPanel" unique_id=1040301848]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="TerminalUI/FooterPanel/VBox" unique_id=2000412748]
+layout_mode = 2
+
+[node name="OptionsLabel" type="Label" parent="TerminalUI/FooterPanel/VBox" unique_id=770222006]
+layout_mode = 2
+
+[node name="LogBox" type="RichTextLabel" parent="TerminalUI/FooterPanel/VBox" unique_id=638861035]
+layout_mode = 2
+
+[node name="InputRow" type="HBoxContainer" parent="TerminalUI/FooterPanel/VBox" unique_id=1488540878]
+layout_mode = 2
+
+[node name="PromptLabel" type="Label" parent="TerminalUI/FooterPanel/VBox/InputRow" unique_id=1717727984]
+layout_mode = 2
+
+[node name="CommandInput" type="LineEdit" parent="TerminalUI/FooterPanel/VBox/InputRow" unique_id=215500796]
+layout_mode = 2

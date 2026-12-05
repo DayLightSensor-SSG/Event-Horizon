@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bkpdc0yl46bi3"]
+
+[ext_resource type="Script" uid="uid://cvtsov8ngaueg" path="res://Scrips/RoomNode.gd" id="1_acqo2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cmxn8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4bue1"]
+size = Vector3(0.4, 1, 0.4)
+
+[node name="Anchor" type="Node3D" unique_id=1995085219]
+script = ExtResource("1_acqo2")
+
+[node name="spot1" type="Marker3D" parent="." unique_id=430746412]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="spot1" unique_id=603455152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.451, 0)
+material_override = SubResource("StandardMaterial3D_cmxn8")
+mesh = SubResource("BoxMesh_4bue1")

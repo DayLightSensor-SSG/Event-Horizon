@@ -16,8 +16,8 @@ size = Vector3(0.4, 1, 0.4)
 [node name="Game" type="Node3D" unique_id=1458722085]
 
 [node name="Player" parent="." unique_id=2090456670 node_paths=PackedStringArray("current_anchor") instance=ExtResource("2_e2o6t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-current_anchor = NodePath("../Level/X2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+current_anchor = NodePath("")
 
 [node name="Level" type="Node3D" parent="." unique_id=1163976390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -85,84 +85,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.19999999, -3.486327)
 operation = 2
 size = Vector3(3, 1, 1)
 
-[node name="X1" type="Marker3D" parent="Level" unique_id=780341477 node_paths=PackedStringArray("connected_rooms")]
+[node name="Node3D" type="Node3D" parent="Level" unique_id=2095545217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Anchor" type="Marker3D" parent="Level/Node3D" unique_id=780341477 node_paths=PackedStringArray("connected_rooms")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.3, -3.5)
 script = ExtResource("1_80nbo")
-connected_rooms = [NodePath("../X2")]
+connected_rooms = [NodePath("")]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/X1" unique_id=218933315]
-material_override = SubResource("StandardMaterial3D_shu7q")
-mesh = SubResource("BoxMesh_wp68m")
-
-[node name="X2" type="Marker3D" parent="Level" unique_id=592273558 node_paths=PackedStringArray("connected_rooms")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -3.3999999)
-script = ExtResource("1_80nbo")
-connected_rooms = [NodePath("../X1"), NodePath("../X3"), NodePath("../X4")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/X2" unique_id=1923494282]
-material_override = SubResource("StandardMaterial3D_shu7q")
-mesh = SubResource("BoxMesh_wp68m")
-
-[node name="X3" type="Marker3D" parent="Level" unique_id=1111802914 node_paths=PackedStringArray("connected_rooms")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.3, -3.6)
-script = ExtResource("1_80nbo")
-connected_rooms = [NodePath("../X2")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/X3" unique_id=1877943429]
-material_override = SubResource("StandardMaterial3D_shu7q")
-mesh = SubResource("BoxMesh_wp68m")
-
-[node name="X4" type="Marker3D" parent="Level" unique_id=824619526 node_paths=PackedStringArray("connected_rooms")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 2.3841858e-07)
-script = ExtResource("1_80nbo")
-connected_rooms = [NodePath("../X2"), NodePath("../X5"), NodePath("../X6"), NodePath("../X7")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/X4" unique_id=168130791]
-material_override = SubResource("StandardMaterial3D_shu7q")
-mesh = SubResource("BoxMesh_wp68m")
-
-[node name="X5" type="Marker3D" parent="Level" unique_id=1839275173 node_paths=PackedStringArray("connected_rooms")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.3, 0.10000014)
-script = ExtResource("1_80nbo")
-connected_rooms = [NodePath("../X4")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/X5" unique_id=1759962609]
-material_override = SubResource("StandardMaterial3D_shu7q")
-mesh = SubResource("BoxMesh_wp68m")
-
-[node name="X6" type="Marker3D" parent="Level" unique_id=597651677 node_paths=PackedStringArray("connected_rooms")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.3, -0.19999981)
-script = ExtResource("1_80nbo")
-connected_rooms = [NodePath("../X4")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/X6" unique_id=493560658]
-material_override = SubResource("StandardMaterial3D_shu7q")
-mesh = SubResource("BoxMesh_wp68m")
-
-[node name="X7" type="Marker3D" parent="Level" unique_id=1846060685 node_paths=PackedStringArray("connected_rooms")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 3.5)
-script = ExtResource("1_80nbo")
-connected_rooms = [NodePath("../X4"), NodePath("../X8"), NodePath("../X9")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/X7" unique_id=1366615867]
-material_override = SubResource("StandardMaterial3D_shu7q")
-mesh = SubResource("BoxMesh_wp68m")
-
-[node name="X8" type="Marker3D" parent="Level" unique_id=1489745455 node_paths=PackedStringArray("connected_rooms")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.3, 3.6000004)
-script = ExtResource("1_80nbo")
-connected_rooms = [NodePath("../X7")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/X8" unique_id=1790815179]
-material_override = SubResource("StandardMaterial3D_shu7q")
-mesh = SubResource("BoxMesh_wp68m")
-
-[node name="X9" type="Marker3D" parent="Level" unique_id=55781598 node_paths=PackedStringArray("connected_rooms")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2000003, 0.3, 3.8000002)
-script = ExtResource("1_80nbo")
-connected_rooms = [NodePath("../X7")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/X9" unique_id=1606654755]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Node3D/Anchor" unique_id=218933315]
 material_override = SubResource("StandardMaterial3D_shu7q")
 mesh = SubResource("BoxMesh_wp68m")
 

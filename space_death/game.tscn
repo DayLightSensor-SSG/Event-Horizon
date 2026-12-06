@@ -15,75 +15,208 @@ size = Vector3(0.4, 1, 0.4)
 
 [node name="Game" type="Node3D" unique_id=1458722085]
 
-[node name="Player" parent="." unique_id=2090456670 node_paths=PackedStringArray("current_anchor") instance=ExtResource("2_e2o6t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
-current_anchor = NodePath("")
+[node name="Player" parent="." unique_id=2090456670 instance=ExtResource("2_e2o6t")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.0389714, -4.288081)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Player" unique_id=207931026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.623862e-07, 3.7188902, -9.864548)
+light_energy = 16.0
 
 [node name="Level" type="Node3D" parent="." unique_id=1163976390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Level" unique_id=1269439481]
+[node name="Ship" type="CSGBox3D" parent="Level" unique_id=1269439481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.0087347)
 material_override = SubResource("StandardMaterial3D_feb5d")
-size = Vector3(3, 1, 9)
+size = Vector3(3, 1, 20)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=2142372055]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7171922, 0, 0)
-size = Vector3(4, 1, 2)
+[node name="Floor Bridge" type="CSGBox3D" parent="Level/Ship" unique_id=2142372055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+size = Vector3(14.546448, 1, 8)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=666629150]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.682808, 0, 0)
-size = Vector3(4, 1, 2)
+[node name="Wall North Bridge" type="CSGBox3D" parent="Level/Ship/Floor Bridge" unique_id=401362358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0808372, -4.484)
+size = Vector3(14.54, 5, 1.142)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=1767706419]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7171922, 0, 3.5)
-size = Vector3(4, 1, 2)
+[node name="Wall East Bridge" type="CSGBox3D" parent="Level/Ship/Floor Bridge" unique_id=1312319085]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.8460646, 2.081, 0)
+size = Vector3(8, 5, 1.142)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=402595033]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.682808, 0, 3.5)
-size = Vector3(4, 1, 2)
+[node name="Wall West Bridge" type="CSGBox3D" parent="Level/Ship/Floor Bridge" unique_id=852998603]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.846, 2.081, 0)
+size = Vector3(8, 5, 1.142)
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=487922302]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7171922, 0, -3.5)
-size = Vector3(4, 1, 2)
+[node name="Wall South1 Bridge" type="CSGBox3D" parent="Level/Ship/Floor Bridge" unique_id=1717705146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3901505, 2.081, 4.555456)
+size = Vector3(5.7597, 5, 1.142)
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=782330484]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.682808, 0, -3.5)
-size = Vector3(4, 1, 2)
+[node name="Wall South2 Bridge" type="CSGBox3D" parent="Level/Ship/Floor Bridge" unique_id=987122331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.39, 2.081, 4.555)
+size = Vector3(5.7597, 5, 1.142)
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=1771064311]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19999999, 0)
-operation = 2
-size = Vector3(2, 1, 8)
+[node name="Hallway Habitat" type="CSGBox3D" parent="Level/Ship" unique_id=186778458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.502, 0, -4.4)
+size = Vector3(12, 1.085, 3)
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=625157905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.19999999, 0)
-operation = 2
-size = Vector3(3, 1, 1)
+[node name="Floor Habitat" type="CSGBox3D" parent="Level/Ship/Hallway Habitat" unique_id=989681271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+size = Vector3(8, 1.085, 6)
 
-[node name="CSGBox3D9" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=1344264594]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.19999999, 3.513673)
-operation = 2
-size = Vector3(3, 1, 1)
+[node name="Wall Hab North" type="CSGBox3D" parent="Level/Ship/Hallway Habitat/Floor Habitat" unique_id=362765986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007926941, 2.081, -3.5322547)
+size = Vector3(8.2, 5, 1.142)
 
-[node name="CSGBox3D10" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=1301688214]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.19999999, 3.513673)
-operation = 2
-size = Vector3(3, 1, 1)
+[node name="Wall Hab South" type="CSGBox3D" parent="Level/Ship/Hallway Habitat/Floor Habitat" unique_id=949380490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 2.081, 3.53)
+size = Vector3(8.2, 5, 1.142)
 
-[node name="CSGBox3D11" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=78614622]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.19999999, 0.013673067)
-operation = 2
-size = Vector3(3, 1, 1)
+[node name="Wall Hab West" type="CSGBox3D" parent="Level/Ship/Hallway Habitat/Floor Habitat" unique_id=1989548168]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.6435375, 2.081, 0.0076708794)
+size = Vector3(6.2, 5, 1.142)
 
-[node name="CSGBox3D12" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=1562236302]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.19999999, -3.486327)
-operation = 2
-size = Vector3(3, 1, 1)
+[node name="Wall Main Hallway 1" type="CSGBox3D" parent="Level/Ship/Hallway Habitat" unique_id=658230707]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.4455748, 2.081, -2.9937727)
+size = Vector3(2.9825969, 5, 1.142)
 
-[node name="CSGBox3D13" type="CSGBox3D" parent="Level/CSGBox3D" unique_id=1482990645]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.19999999, -3.486327)
-operation = 2
-size = Vector3(3, 1, 1)
+[node name="Wall Main Hallway 3" type="CSGBox3D" parent="Level/Ship/Hallway Habitat" unique_id=805819835]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.446, 2.081, 4.4028983)
+size = Vector3(5.8083935, 5, 1.142)
+
+[node name="Wall Habitat Hallway 1" type="CSGBox3D" parent="Level/Ship/Hallway Habitat" unique_id=689526406]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5517168, 2.081, -2.2500758)
+size = Vector3(10.888206, 5, 1.5021523)
+
+[node name="Wall Habitat Hallway 2" type="CSGBox3D" parent="Level/Ship/Hallway Habitat" unique_id=1255702082]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.552, 2.081, 2.25)
+size = Vector3(10.888206, 5, 1.5021523)
+
+[node name="Hallway Storage" type="CSGBox3D" parent="Level/Ship" unique_id=820615614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -4.4)
+size = Vector3(12, 1.085, 3)
+
+[node name="Floor Storage" type="CSGBox3D" parent="Level/Ship/Hallway Storage" unique_id=2039252185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+size = Vector3(8, 1.085, 6)
+
+[node name="Wall Hab North" type="CSGBox3D" parent="Level/Ship/Hallway Storage/Floor Storage" unique_id=1262953582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007926941, 2.081, -3.5322547)
+size = Vector3(8.2, 5, 1.142)
+
+[node name="Wall Hab South" type="CSGBox3D" parent="Level/Ship/Hallway Storage/Floor Storage" unique_id=26191856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 2.081, 3.53)
+size = Vector3(8.2, 5, 1.142)
+
+[node name="Wall Hab East" type="CSGBox3D" parent="Level/Ship/Hallway Storage/Floor Storage" unique_id=1897921833]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.6333675, 2.081, 0.007671356)
+size = Vector3(6.2, 5, 1.142)
+
+[node name="Wall Storage Hallway 1" type="CSGBox3D" parent="Level/Ship/Hallway Storage" unique_id=1498322485]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.55, 2.081, -2.25)
+size = Vector3(10.888206, 5, 1.5021523)
+
+[node name="Wall Storage Hallway 2" type="CSGBox3D" parent="Level/Ship/Hallway Storage" unique_id=1155233333]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.55, 2.081, 2.25)
+size = Vector3(10.888206, 5, 1.5021523)
+
+[node name="Wall Main Hallway 2" type="CSGBox3D" parent="Level/Ship/Hallway Storage" unique_id=529573475]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.446, 2.081, -2.99)
+size = Vector3(2.9825969, 5, 1.142)
+
+[node name="Wall Main Hallway 3" type="CSGBox3D" parent="Level/Ship/Hallway Storage" unique_id=1240210341]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.446, 2.081, 4.403)
+size = Vector3(5.8083935, 5, 1.142)
+
+[node name="Hallway Cryo Pod" type="CSGBox3D" parent="Level/Ship" unique_id=1696851163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4669495, 1.9073486e-06, 4.4007807)
+size = Vector3(12, 1.085, 3)
+
+[node name="Floor Cryo Pod" type="CSGBox3D" parent="Level/Ship/Hallway Cryo Pod" unique_id=1296574803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0.006082535)
+size = Vector3(8, 1.085, 6)
+
+[node name="Wall Hab North" type="CSGBox3D" parent="Level/Ship/Hallway Cryo Pod/Floor Cryo Pod" unique_id=1599246682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007926941, 2.081, -3.5322547)
+size = Vector3(8.2, 5, 1.142)
+
+[node name="Wall Hab South" type="CSGBox3D" parent="Level/Ship/Hallway Cryo Pod/Floor Cryo Pod" unique_id=425120229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 2.081, 3.53)
+size = Vector3(8.2, 5, 1.142)
+
+[node name="Wall Hab West" type="CSGBox3D" parent="Level/Ship/Hallway Cryo Pod/Floor Cryo Pod" unique_id=1291151704]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.6435375, 2.081, 0.0076708794)
+size = Vector3(6.2, 5, 1.142)
+
+[node name="Wall Main Hallway 4" type="CSGBox3D" parent="Level/Ship/Hallway Cryo Pod" unique_id=490442483]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.4109497, 2.0809982, 3.5510902)
+size = Vector3(4.0915027, 5, 1.142)
+
+[node name="Wall Cryo Hallway 1" type="CSGBox3D" parent="Level/Ship/Hallway Cryo Pod" unique_id=143460733]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.55, 2.081, 2.25)
+size = Vector3(10.888206, 5, 1.5021523)
+
+[node name="Wall Cryo Hallway 2" type="CSGBox3D" parent="Level/Ship/Hallway Cryo Pod" unique_id=1083038730]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.556, 2.081, -2.25)
+size = Vector3(10.888206, 5, 1.5021523)
+
+[node name="Hallway Maintenance" type="CSGBox3D" parent="Level/Ship" unique_id=1507867621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 4.4)
+size = Vector3(12, 1.085, 3)
+
+[node name="Floor Maintenance" type="CSGBox3D" parent="Level/Ship/Hallway Maintenance" unique_id=1377953847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+size = Vector3(8, 1.085, 6)
+
+[node name="Wall Hab North" type="CSGBox3D" parent="Level/Ship/Hallway Maintenance/Floor Maintenance" unique_id=43343310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007926941, 2.081, -3.5322547)
+size = Vector3(8.2, 5, 1.142)
+
+[node name="Wall Hab South" type="CSGBox3D" parent="Level/Ship/Hallway Maintenance/Floor Maintenance" unique_id=1180252928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 2.081, 3.53)
+size = Vector3(8.2, 5, 1.142)
+
+[node name="Wall Hab East" type="CSGBox3D" parent="Level/Ship/Hallway Maintenance/Floor Maintenance" unique_id=295760453]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.6333675, 2.081, 0.007671356)
+size = Vector3(6.2, 5, 1.142)
+
+[node name="Wall Main Hallway 5" type="CSGBox3D" parent="Level/Ship/Hallway Maintenance" unique_id=380621967]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.382, 2.081, 3.551)
+size = Vector3(4.0915027, 5, 1.142)
+
+[node name="Wall tena Hallway 1" type="CSGBox3D" parent="Level/Ship/Hallway Maintenance" unique_id=897249275]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.55, 2.081, 2.25)
+size = Vector3(10.888206, 5, 1.5021523)
+
+[node name="Wall tena Hallway 2" type="CSGBox3D" parent="Level/Ship/Hallway Maintenance" unique_id=601868370]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.55, 2.081, -2.25)
+size = Vector3(10.888206, 5, 1.5021523)
+
+[node name="Floor Engine Room" type="CSGBox3D" parent="Level/Ship" unique_id=106096459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13)
+size = Vector3(8, 1.085, 6)
+
+[node name="Wall Hab South" type="CSGBox3D" parent="Level/Ship/Floor Engine Room" unique_id=1291828327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 2.081, 3.556055)
+size = Vector3(8.2, 5, 1.142)
+
+[node name="Wall Hab East" type="CSGBox3D" parent="Level/Ship/Floor Engine Room" unique_id=909379057]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.533062, 2.081, -0.019227982)
+size = Vector3(6.2, 5, 1.142)
+
+[node name="Wall Hab West" type="CSGBox3D" parent="Level/Ship/Floor Engine Room" unique_id=1598179244]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.53, 2.081, -0.019)
+size = Vector3(6.2, 5, 1.142)
+
+[node name="Wall Hab North Right" type="CSGBox3D" parent="Level/Ship/Floor Engine Room" unique_id=1622873777]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.4621348, 2.081, -3.6223192)
+size = Vector3(1.2608764, 5, 1.579789)
+
+[node name="Wall Hab North Left" type="CSGBox3D" parent="Level/Ship/Floor Engine Room" unique_id=613840175]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.3974705, 2.081, -3.6219997)
+size = Vector3(1.2608764, 5, 1.579789)
+
+[node name="Big Ahh Roof" type="CSGBox3D" parent="Level/Ship" unique_id=142241726]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.09887028, 5.134717, -1.3655977)
+size = Vector3(45, 40, 1.2)
 
 [node name="Node3D" type="Node3D" parent="Level" unique_id=2095545217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
@@ -91,9 +224,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 [node name="Anchor" type="Marker3D" parent="Level/Node3D" unique_id=780341477 node_paths=PackedStringArray("connected_rooms")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.3, -3.5)
 script = ExtResource("1_80nbo")
-connected_rooms = [NodePath("")]
+connected_rooms = [null]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Node3D/Anchor" unique_id=218933315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7083223, 2.1506262, -7.3308487)
 material_override = SubResource("StandardMaterial3D_shu7q")
 mesh = SubResource("BoxMesh_wp68m")
 

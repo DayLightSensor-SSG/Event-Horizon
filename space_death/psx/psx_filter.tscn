@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://e5b3uqhjblb2"]
+
+[ext_resource type="Shader" uid="uid://b0h2y466kv2b1" path="res://psx/crt_screen.gdshader" id="1_hsiab"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4m1qd"]
+shader = ExtResource("1_hsiab")
+shader_parameter/pixelate_enabled = true
+shader_parameter/virtual_height = 240.0
+shader_parameter/color_reduction_enabled = true
+shader_parameter/color_levels = 16
+shader_parameter/dither_enabled = true
+shader_parameter/dither_strength = 1.0
+shader_parameter/grade_enabled = true
+shader_parameter/tint = Color(0.9, 1, 0.85, 1)
+shader_parameter/brightness = -0.02
+shader_parameter/contrast = 1.1
+shader_parameter/saturation = 0.8
+shader_parameter/scanlines_enabled = true
+shader_parameter/scanline_strength = 0.25
+shader_parameter/scanline_count = 240.0
+shader_parameter/curvature_enabled = true
+shader_parameter/curvature = 0.06
+shader_parameter/vignette_enabled = true
+shader_parameter/vignette_strength = 0.5
+shader_parameter/aberration_enabled = true
+shader_parameter/aberration_amount = 1.0
+shader_parameter/noise_enabled = true
+shader_parameter/noise_strength = 0.04
+shader_parameter/flicker_enabled = true
+shader_parameter/flicker_strength = 0.03
+
+[node name="PSXFilter" type="Node3D" unique_id=1756183990]
+
+[node name="CRTLayer" type="CanvasLayer" parent="." unique_id=948456414]
+layer = -1
+
+[node name="Screen" type="ColorRect" parent="CRTLayer" unique_id=1321708868]
+material = SubResource("ShaderMaterial_4m1qd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

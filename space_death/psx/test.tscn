@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bf257hpu32taq"]
+
+[ext_resource type="Environment" uid="uid://b5vgeajftdm0a" path="res://psx/psx_environment.tres" id="1_fkk1f"]
+[ext_resource type="PackedScene" uid="uid://e5b3uqhjblb2" path="res://psx/psx_filter.tscn" id="2_7igko"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_31c65"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_n8r42"]
+sky_material = SubResource("ProceduralSkyMaterial_31c65")
+
+[sub_resource type="Environment" id="Environment_fkk1f"]
+background_mode = 2
+sky = SubResource("Sky_n8r42")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4m1qd"]
+albedo_color = Color(0.32915857, 0.32915834, 0.32915846, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fgxnu"]
+albedo_color = Color(1, 0, 0, 1)
+
+[node name="Test" type="Node3D" unique_id=1184374405]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1607479231]
+environment = SubResource("Environment_fkk1f")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1185029909]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=173234168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -15)
+size = Vector3(20, 0.2, 40)
+material = SubResource("StandardMaterial3D_4m1qd")
+
+[node name="Pillar1" type="CSGBox3D" parent="." unique_id=1206773377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, -3)
+size = Vector3(1, 3, 1)
+material = SubResource("StandardMaterial3D_fgxnu")
+
+[node name="Pillar2" type="CSGBox3D" parent="." unique_id=39442649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -8)
+size = Vector3(1, 3, 1)
+material = SubResource("StandardMaterial3D_fgxnu")
+
+[node name="Pillar3" type="CSGBox3D" parent="." unique_id=1688781581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, -14)
+size = Vector3(1, 3, 1)
+material = SubResource("StandardMaterial3D_fgxnu")
+
+[node name="Pillar4" type="CSGBox3D" parent="." unique_id=1059340600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -20)
+size = Vector3(1, 3, 1)
+material = SubResource("StandardMaterial3D_fgxnu")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1081812396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4)
+environment = ExtResource("1_fkk1f")
+fov = 60.0
+
+[node name="PSXFilter" parent="Camera3D" unique_id=1756183990 instance=ExtResource("2_7igko")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, -4)

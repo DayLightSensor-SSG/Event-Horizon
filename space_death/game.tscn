@@ -512,7 +512,6 @@ size = Vector3(1.2608764, 5, 1.579789)
 
 [node name="Roof" type="Node3D" parent="Level" unique_id=1811898158]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08417845, 0.6412964, 0.7882395)
-visible = false
 
 [node name="Big Ahh Roof" type="CSGBox3D" parent="Level/Roof" unique_id=142241726]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.18304873, 4.4934206, 2.8548975)

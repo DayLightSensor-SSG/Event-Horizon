@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c5t54mp0luhg2"]
+
+[ext_resource type="Material" uid="uid://csn7twtsl45rc" path="res://materials/cryo3_mat.tres" id="1_8pukh"]
+[ext_resource type="ArrayMesh" uid="uid://c2hgcyjjkx76r" path="res://3D Models/Cryo 2.obj" id="1_hmqil"]
+[ext_resource type="ArrayMesh" uid="uid://86c5sdid0b84" path="res://3D Models/Cryo 1.obj" id="2_bt00d"]
+[ext_resource type="Material" uid="uid://bjvre14v5otxj" path="res://materials/cryo1_ma.tres" id="3_8pukh"]
+[ext_resource type="ArrayMesh" uid="uid://jl1u1qowtnqv" path="res://3D Models/Cryo 3.obj" id="3_u74p1"]
+
+[node name="Cryo" type="Node3D" unique_id=120806593]
+
+[node name="Leggies" type="Node3D" parent="." unique_id=913255054]
+
+[node name="Cryo3" type="MeshInstance3D" parent="Leggies" unique_id=1545518886]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0.002532959, 3.0407317, 1.9887085)
+material_override = ExtResource("1_8pukh")
+mesh = ExtResource("3_u74p1")
+
+[node name="Egg" type="Node3D" parent="." unique_id=1165503826]
+
+[node name="Cryo1" type="MeshInstance3D" parent="Egg" unique_id=1574327451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7820816, 1.0608861, -3.3787503)
+material_override = ExtResource("3_8pukh")
+mesh = ExtResource("2_bt00d")
+
+[node name="Screen" type="Node3D" parent="." unique_id=1537413769]
+
+[node name="Cryo2" type="MeshInstance3D" parent="Screen" unique_id=504168994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.201561, 1.1218563, -3.152948)
+mesh = ExtResource("1_hmqil")

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bkueopq7esmvl"]
+
+[ext_resource type="Material" uid="uid://btso6v2yanc3c" path="res://materials/chair_mat.tres" id="1_58eu7"]
+[ext_resource type="ArrayMesh" uid="uid://d4k6jl3s0faou" path="res://3D Models/Chair.obj" id="1_knj3a"]
+
+[node name="Chair" type="Node3D" unique_id=1391004742]
+
+[node name="Chair" type="MeshInstance3D" parent="." unique_id=1253722171]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.09285092, 1.1920929e-07, 0.0016269386)
+material_override = ExtResource("1_58eu7")
+mesh = ExtResource("1_knj3a")

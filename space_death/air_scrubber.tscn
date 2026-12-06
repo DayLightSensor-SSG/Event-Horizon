@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bfvak41hw2iec"]
+
+[ext_resource type="ArrayMesh" uid="uid://c5to1tbw0sts5" path="res://3D Models/AirScrubber 1.obj" id="1_cgjlp"]
+[ext_resource type="Material" uid="uid://brhxrl6dajseg" path="res://materials/airscrubber1_mat.tres" id="1_w6y2m"]
+[ext_resource type="ArrayMesh" uid="uid://dj1m0t6fa4dms" path="res://3D Models/AirScrubber 2.obj" id="2_w6y2m"]
+[ext_resource type="Material" uid="uid://ch7tfat8m2bgm" path="res://materials/airscrubber2_mat.tres" id="3_5tmtr"]
+
+[node name="AirScrubber" type="Node3D" unique_id=1945365103]
+
+[node name="intake" type="Node3D" parent="." unique_id=626232888]
+
+[node name="AirScrubber1" type="MeshInstance3D" parent="intake" unique_id=747656999]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+material_override = ExtResource("1_w6y2m")
+mesh = ExtResource("1_cgjlp")
+
+[node name="filters" type="Node3D" parent="." unique_id=328819414]
+
+[node name="AirScrubber2" type="MeshInstance3D" parent="filters" unique_id=1008738568]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -8.545, 1.065, 0.35)
+material_override = ExtResource("3_5tmtr")
+mesh = ExtResource("2_w6y2m")

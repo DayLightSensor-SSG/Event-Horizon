@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cr6dytm7ipja"]
+
+[ext_resource type="Material" uid="uid://bkx8pipsjm6pn" path="res://materials/fuzebox1_mat.tres" id="1_2q0ng"]
+[ext_resource type="ArrayMesh" uid="uid://dde57fucaj35l" path="res://3D Models/Fuzebox 1.obj" id="1_8cdaa"]
+[ext_resource type="Material" uid="uid://bvym1vx8762xh" path="res://materials/fuzebox2_mat.tres" id="2_2q0ng"]
+[ext_resource type="ArrayMesh" uid="uid://ntbh383onxdk" path="res://3D Models/Fuzebox 2.obj" id="2_b51rn"]
+
+[node name="Fuzebox" type="Node3D" unique_id=1940866914]
+
+[node name="Fuzebox" type="Node3D" parent="." unique_id=1127179348]
+
+[node name="Fuzebox1" type="MeshInstance3D" parent="Fuzebox" unique_id=1436808582]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.015432835, 0, 0.16069508)
+material_override = ExtResource("1_2q0ng")
+mesh = ExtResource("1_8cdaa")
+
+[node name="Fuze On" type="Node3D" parent="." unique_id=2101533583]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.7886243, -0.5855784, 0.6387919)
+
+[node name="Fuzebox2" type="MeshInstance3D" parent="Fuze On" unique_id=5012757]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -12.915493, 19.917965, -8.11339)
+material_override = ExtResource("2_2q0ng")
+mesh = ExtResource("2_b51rn")
+
+[node name="Fuze Off" type="Node3D" parent="." unique_id=1153133290]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.25540572, -0.5855784, 0.6387919)
+
+[node name="Fuzebox2" type="MeshInstance3D" parent="Fuze Off" unique_id=1971157411]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -12.915493, 19.917965, -8.11339)
+material_override = ExtResource("2_2q0ng")
+mesh = ExtResource("2_b51rn")

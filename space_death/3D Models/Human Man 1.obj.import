@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cp6q67up4rjax"
+path="res://.godot/imported/Human Man 1.obj-bfc442b2bb224a95d509ffa373656889.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Human Man 1.obj-bfc442b2bb224a95d509ffa373656889.mesh"]
+
+source_file="res://3D Models/Human Man 1.obj"
+dest_files=["res://.godot/imported/Human Man 1.obj-bfc442b2bb224a95d509ffa373656889.mesh", "res://.godot/imported/Human Man 1.obj-bfc442b2bb224a95d509ffa373656889.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://btac42jundup3"]
+
+[ext_resource type="ArrayMesh" uid="uid://dusgvmp1f2ype" path="res://3D Models/Screen 1.obj" id="1_jd0nb"]
+[ext_resource type="Material" uid="uid://bbqoti1pidofu" path="res://materials/table_mat.tres" id="1_v5i0k"]
+
+[node name="table" type="Node3D" unique_id=2083106696]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1765307542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.039351)
+material_override = ExtResource("1_v5i0k")
+mesh = ExtResource("1_jd0nb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=180277409]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.0610386, 0, 0)
+material_override = ExtResource("1_v5i0k")
+mesh = ExtResource("1_jd0nb")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=2117868696]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -1.0406604)
+material_override = ExtResource("1_v5i0k")
+mesh = ExtResource("1_jd0nb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1709061422]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -1.0733769, 0, 0)
+material_override = ExtResource("1_v5i0k")
+mesh = ExtResource("1_jd0nb")

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://yfrdb37ktbgv"]
+
+[ext_resource type="ArrayMesh" uid="uid://tm47dvpw4743" path="res://3D Models/Lever 1.obj" id="1_1btnt"]
+[ext_resource type="Material" uid="uid://b4c43obblyo85" path="res://materials/lever1_mat.tres" id="1_soi7j"]
+[ext_resource type="ArrayMesh" uid="uid://cna80r4mrgg61" path="res://3D Models/Lever 2.obj" id="2_7uavd"]
+[ext_resource type="Material" uid="uid://bllefwnqwrpks" path="res://materials/lever2_mat.tres" id="3_1kj1s"]
+
+[node name="Lever" type="Node3D" unique_id=260864651]
+
+[node name="Lever1" type="MeshInstance3D" parent="." unique_id=470158538]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.3623339, 0, 0.025516272)
+material_override = ExtResource("1_soi7j")
+mesh = ExtResource("1_1btnt")
+
+[node name="Flippy" type="Node3D" parent="." unique_id=1214413002]
+
+[node name="Lever2" type="MeshInstance3D" parent="Flippy" unique_id=1234421921]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, -4.0985994, 2.710523, -9.049242)
+material_override = ExtResource("3_1kj1s")
+mesh = ExtResource("2_7uavd")
+
+[node name="Floppy" type="Node3D" parent="." unique_id=1817905507]
+
+[node name="Lever3" type="MeshInstance3D" parent="Floppy" unique_id=1361190212]
+transform = Transform3D(1, 0, 0, 0, 0.99485236, -0.10133499, 0, 0.10133499, 0.99485236, -4.099, 9.91, -0.46)
+material_override = ExtResource("3_1kj1s")
+mesh = ExtResource("2_7uavd")

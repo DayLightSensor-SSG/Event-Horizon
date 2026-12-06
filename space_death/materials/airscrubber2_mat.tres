@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ch7tfat8m2bgm"]
+
+[ext_resource type="Shader" uid="uid://b2ssfuyt65wrw" path="res://shaders/station_surface.gdshader" id="1_wny7v"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wny7v")
+shader_parameter/pattern_type = 0
+shader_parameter/pattern_size = 0.05000000074506
+shader_parameter/primary_color = Color(0.26147652, 0.26147655, 0.26147652, 1)
+shader_parameter/secondary_color = Color(0.07123137, 0.07123139, 0.07123137, 1)
+shader_parameter/seam_width = 0.0
+shader_parameter/panel_variation = 0.1499999966472
+shader_parameter/follow_object = true
+shader_parameter/roughness = 1.0
+shader_parameter/metallic = 0.0
+shader_parameter/glow_enabled = false
+shader_parameter/glow_whole_surface = false
+shader_parameter/glow_color = Color(0.59607846, 0.9411765, 0.6392157, 0.45882353)
+shader_parameter/glow_strength = 0.210000009975
+shader_parameter/glow_pulse_speed = 0.0
+shader_parameter/wear_enabled = true
+shader_parameter/wear_color = Color(0, 0.86716837, 0.050708726, 1)
+shader_parameter/wear_amount = 0.2890000137275
+shader_parameter/wear_scale = 10.0
+shader_parameter/pixelate_enabled = true
+shader_parameter/pixels_per_meter = 48.0

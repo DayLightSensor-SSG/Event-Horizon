@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cmob18wy87qiy"]
+
+[ext_resource type="ArrayMesh" uid="uid://dusgvmp1f2ype" path="res://3D Models/Screen 1.obj" id="1_7cosj"]
+[ext_resource type="Material" uid="uid://cqmstx5imyx3q" path="res://materials/screen_mat.tres" id="1_61bok"]
+[ext_resource type="ArrayMesh" uid="uid://bkg0jtvm3ijti" path="res://3D Models/Screen 2.obj" id="2_61bok"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ym1bn"]
+
+[node name="Screen" type="Node3D" unique_id=1890595614]
+
+[node name="Screen1" type="MeshInstance3D" parent="." unique_id=1831457289]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.0070334673, 1.2313128, 0.0038557053)
+material_override = ExtResource("1_61bok")
+mesh = ExtResource("1_7cosj")
+
+[node name="Screen2" type="MeshInstance3D" parent="." unique_id=473513499]
+transform = Transform3D(1, 0, 0, 0, 0.7660444, -0.6427875, 0, 0.6427875, 0.7660444, -7.7352123, -2.942979, 5.5584764)
+material_override = SubResource("ShaderMaterial_ym1bn")
+mesh = ExtResource("2_61bok")

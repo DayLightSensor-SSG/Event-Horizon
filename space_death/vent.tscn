@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bnsstvnhe58yf"]
+
+[ext_resource type="ArrayMesh" uid="uid://dynes85ld05sb" path="res://3D Models/Vent.obj" id="1_2sovo"]
+[ext_resource type="Material" uid="uid://d2mr6njosxyh0" path="res://materials/vents_mat.tres" id="1_8novf"]
+
+[node name="Vent" type="Node3D" unique_id=33857999]
+
+[node name="Vent" type="MeshInstance3D" parent="." unique_id=498010039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39031208, 1.1920929e-07, -19.688377)
+material_override = ExtResource("1_8novf")
+mesh = ExtResource("1_2sovo")

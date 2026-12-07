@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bkpdc0yl46bi3"]
+
+[ext_resource type="Script" uid="uid://cvtsov8ngaueg" path="res://Scrips/RoomNode.gd" id="1_tillw"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lc2xo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_215e1"]
+albedo_color = Color(18.892157, 0, 18.892157, 1)
+
+[node name="Anchor" type="Node3D" unique_id=1995085219]
+script = ExtResource("1_tillw")
+
+[node name="spot1" type="Node3D" parent="." unique_id=937760687]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="spot1" unique_id=2039336235]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 5.2453668e-08, 0, -5.2453668e-08, 0.3, 0, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_lc2xo")
+surface_material_override/0 = SubResource("StandardMaterial3D_215e1")

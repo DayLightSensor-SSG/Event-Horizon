@@ -15,7 +15,22 @@ mesh = ExtResource("1_1btnt")
 [node name="Flippy" type="Node3D" parent="." unique_id=1214413002]
 
 [node name="Lever2" type="MeshInstance3D" parent="Flippy" unique_id=1234421921]
-transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, -4.0985994, 2.710523, -9.049242)
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, -4.2892265, 2.710523, -9.049242)
+material_override = ExtResource("3_1kj1s")
+mesh = ExtResource("2_7uavd")
+
+[node name="Lever3" type="MeshInstance3D" parent="Flippy" unique_id=2131966500]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, -4.721306, 2.710523, -9.049242)
+material_override = ExtResource("3_1kj1s")
+mesh = ExtResource("2_7uavd")
+
+[node name="Lever4" type="MeshInstance3D" parent="Flippy" unique_id=943248438]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, -5.187682, 2.710523, -9.049242)
+material_override = ExtResource("3_1kj1s")
+mesh = ExtResource("2_7uavd")
+
+[node name="Lever5" type="MeshInstance3D" parent="Flippy" unique_id=2135753326]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, -3.7171855, 2.710523, -9.049242)
 material_override = ExtResource("3_1kj1s")
 mesh = ExtResource("2_7uavd")
 
@@ -23,5 +38,6 @@ mesh = ExtResource("2_7uavd")
 
 [node name="Lever3" type="MeshInstance3D" parent="Floppy" unique_id=1361190212]
 transform = Transform3D(1, 0, 0, 0, 0.99485236, -0.10133499, 0, 0.10133499, 0.99485236, -4.099, 9.91, -0.46)
+visible = false
 material_override = ExtResource("3_1kj1s")
 mesh = ExtResource("2_7uavd")

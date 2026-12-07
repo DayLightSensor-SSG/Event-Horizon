@@ -29,3 +29,19 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.2
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -12.915493, 19.917965, -8.11339)
 material_override = ExtResource("2_2q0ng")
 mesh = ExtResource("2_b51rn")
+
+[node name="Fuze On2" type="Node3D" parent="." unique_id=174944875]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.27467895, -0.5855784, 0.6387919)
+
+[node name="Fuzebox2" type="MeshInstance3D" parent="Fuze On2" unique_id=46047242]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -12.915493, 19.917965, -8.11339)
+material_override = ExtResource("2_2q0ng")
+mesh = ExtResource("2_b51rn")
+
+[node name="Fuze Off2" type="Node3D" parent="." unique_id=864221808]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.8078975, -0.5855784, 0.6387919)
+
+[node name="Fuzebox2" type="MeshInstance3D" parent="Fuze Off2" unique_id=792894089]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -12.915493, 19.917965, -8.11339)
+material_override = ExtResource("2_2q0ng")
+mesh = ExtResource("2_b51rn")

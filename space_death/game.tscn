@@ -7,11 +7,16 @@
 [ext_resource type="Script" uid="uid://b5qwxuoh3bdmx" path="res://Scrips/TerminalCLI.gd" id="4_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://yfrdb37ktbgv" path="res://lever.tscn" id="6_hve3p"]
 [ext_resource type="PackedScene" uid="uid://bfvak41hw2iec" path="res://air_scrubber.tscn" id="7_eow3j"]
+[ext_resource type="Script" uid="uid://cparqwtvn21qd" path="res://minigames/minigame_monitor.gd" id="7_lc2xo"]
 [ext_resource type="PackedScene" uid="uid://c5t54mp0luhg2" path="res://cryo.tscn" id="8_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://bkueopq7esmvl" path="res://chair.tscn" id="9_iotsf"]
 [ext_resource type="PackedScene" uid="uid://bnsstvnhe58yf" path="res://vent.tscn" id="10_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://bkpdc0yl46bi3" path="res://anchor.tscn" id="11_iotsf"]
 [ext_resource type="PackedScene" uid="uid://btac42jundup3" path="res://table.tscn" id="11_mfdv2"]
+[ext_resource type="AudioStream" uid="uid://cyo7xm8e5w1wm" path="res://Audio/soul_serenity_sounds-typing-sound-02-229861.mp3" id="14_80cx4"]
+[ext_resource type="AudioStream" uid="uid://bniuokkpw4umg" path="res://Audio/u_edtmwfwu7c-beep-329314.mp3" id="15_e8heu"]
+[ext_resource type="AudioStream" uid="uid://bp8g6y7a81a2i" path="res://Audio/yarzur_ofc-st3-footstep-sfx-323056.mp3" id="16_e8heu"]
+[ext_resource type="AudioStream" uid="uid://bt6n4xyijywp7" path="res://Audio/audiopapkin-ambient-soundscapes-007-space-atmosphere-304974.mp3" id="16_rvswv"]
 
 [node name="Game" type="Node3D" unique_id=1458722085]
 
@@ -19,8 +24,6 @@
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.0389714, -7.7323084)
 current_anchor = NodePath("../Navigation/Bridge")
 initial_facing = NodePath("../Navigation/Mission Screen")
-eye_height = 1.3
-transition_time = 0.4
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Player" unique_id=207931026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.623862e-07, 3.7188902, -9.864548)
@@ -265,14 +268,61 @@ transform = Transform3D(6.1993575e-08, 0.4, -1.7484568e-08, -4.7683713e-08, -1.7
 [node name="Fuzebox" parent="Props" unique_id=1940866914 instance=ExtResource("2_ryrav")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.837574, -0.31809938, -1.5471301)
 
+[node name="Fuze Swap" type="Node3D" parent="Props/Fuzebox" unique_id=1691769301]
+script = ExtResource("7_lc2xo")
+game = 5
+use_distance = 5.0
+
 [node name="Screen" parent="Props" unique_id=1890595614 instance=ExtResource("3_eow3j")]
 transform = Transform3D(3.4143183, -8.696376e-08, 1.0174019e-07, 1.9405294e-07, 0.7400989, -2.1605, 8.301417e-08, 1.8467157, 0.8658526, -0.10164654, 0.5903578, -14.939007)
+
+[node name="BigScreen" type="Node3D" parent="Props/Screen" unique_id=1598408438]
+transform = Transform3D(-0.29288426, -1.944905e-08, 2.7566744e-08, 3.3168384e-08, -0.31355298, 0.3624946, 2.9212831e-08, 0.38468057, 0.24400403, 3.3527613e-08, 1.758359, -0.0037734509)
+script = ExtResource("7_lc2xo")
+game = 3
+screen_size = Vector2(5, 3)
+use_distance = 9.0
 
 [node name="Screen2" parent="Props" unique_id=19492248 instance=ExtResource("3_eow3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.675909, -0.620656, 7.196029)
 
+[node name="Maintenance Game" type="Node3D" parent="Props/Screen2" unique_id=464957590]
+transform = Transform3D(1, 6.7333865e-08, -1.4318022e-07, 6.7333836e-08, 0.637791, 0.7702095, 1.4318024e-07, -0.7702095, 0.637791, -0.018154144, 1.7873461, -0.024419785)
+script = ExtResource("7_lc2xo")
+game = 2
+screen_size = Vector2(1.5, 1.4)
+
+[node name="Screen3" parent="Props" unique_id=1386015592 instance=ExtResource("3_eow3j")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -17.68797, -0.6297113, 11.630115)
+
+[node name="Cryo Game" type="Node3D" parent="Props/Screen3" unique_id=357442516]
+transform = Transform3D(1, -6.7333836e-08, -3.1665305e-08, 6.7333836e-08, 0.637791, 0.7702095, -3.1665305e-08, -0.7702095, 0.637791, -0.025177002, 1.7592486, -0.016285896)
+script = ExtResource("7_lc2xo")
+screen_size = Vector2(1.5, 1.4)
+
+[node name="Screen4" parent="Props" unique_id=1455515450 instance=ExtResource("3_eow3j")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.2341206, -0.620656, 20.316402)
+
+[node name="Wire Game" type="Node3D" parent="Props/Screen4" unique_id=357260174]
+transform = Transform3D(1, -6.7333836e-08, -3.1665305e-08, 6.7333836e-08, 0.637791, 0.7702095, -3.1665305e-08, -0.7702095, 0.637791, 0, 1.8164465, -0.011213303)
+script = ExtResource("7_lc2xo")
+game = 1
+screen_size = Vector2(1.5, 1.4)
+
 [node name="AirScrubber" parent="Props" unique_id=1945365103 instance=ExtResource("7_eow3j")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -21.18208, 1.3262397, 1.4267011)
+
+[node name="Filter" type="Node3D" parent="Props/AirScrubber" unique_id=1267949404]
+script = ExtResource("7_lc2xo")
+game = 4
+
+[node name="Lever" parent="Props" unique_id=260864651 instance=ExtResource("6_hve3p")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.0779116, 0, 18.220243)
+
+[node name="Lever GAAAAAMEEE" type="Node3D" parent="Props/Lever" unique_id=1382817676]
+script = ExtResource("7_lc2xo")
+game = 6
+use_distance = 5.0
 
 [node name="Cryo" parent="Props" unique_id=120806593 instance=ExtResource("8_j5wjh")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -19.503536, 2.1318831, 7.8218737)
@@ -285,12 +335,6 @@ transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -15.505343, 2.1318831, 
 
 [node name="Cryo4" parent="Props" unique_id=964066629 instance=ExtResource("8_j5wjh")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -15.505343, 0.16699326, 7.07767)
-
-[node name="Screen3" parent="Props" unique_id=1386015592 instance=ExtResource("3_eow3j")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -17.68797, -0.6297113, 11.630115)
-
-[node name="Lever" parent="Props" unique_id=260864651 instance=ExtResource("6_hve3p")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.0779116, 0, 18.220243)
 
 [node name="table" parent="Props" unique_id=2083106696 instance=ExtResource("11_mfdv2")]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -20.707108, 0.6768532, 11.953316)
@@ -513,7 +557,6 @@ size = Vector3(1.2608764, 5, 1.579789)
 
 [node name="Roof" type="Node3D" parent="Level" unique_id=1811898158]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08417845, 0.6412964, 0.7882395)
-visible = false
 
 [node name="Big Ahh Roof" type="CSGBox3D" parent="Level/Roof" unique_id=142241726]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.18304873, 4.4934206, 2.8548975)
@@ -522,11 +565,7 @@ size = Vector3(45, 40, 1.2)
 
 [node name="Navigation" type="Node3D" parent="." unique_id=2095545217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0780926, 0)
-
-[node name="Mission Screen" parent="Navigation" unique_id=1995085219 node_paths=PackedStringArray("connected_rooms") instance=ExtResource("11_iotsf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.111082256, 1.5117526, -11.89418)
-connected_rooms = [NodePath("../Bridge")]
-is_interactable = true
+visible = false
 
 [node name="Fuzebox" parent="Navigation" unique_id=1048175869 node_paths=PackedStringArray("connected_rooms") instance=ExtResource("11_iotsf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.93483, 0.5451579, -1.827385)
@@ -538,19 +577,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.45951, 0.4142604, 1.39650
 connected_rooms = [NodePath("../Habitat")]
 is_interactable = true
 
-[node name="Cryo Screen" parent="Navigation" unique_id=1657297391 node_paths=PackedStringArray("connected_rooms") instance=ExtResource("11_iotsf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.685204, 0.041781902, 11.461327)
-connected_rooms = [NodePath("../Cryopod Bay")]
-is_interactable = true
-
 [node name="Lever" parent="Navigation" unique_id=1045785006 node_paths=PackedStringArray("connected_rooms") instance=ExtResource("11_iotsf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5845985, 0.041781902, 17.751842)
 connected_rooms = [NodePath("../Engine Room")]
 is_interactable = true
 
+[node name="Mission Screen" parent="Navigation" unique_id=1995085219 node_paths=PackedStringArray("connected_rooms") instance=ExtResource("11_iotsf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.111082256, 1.5117526, -11.89418)
+connected_rooms = [NodePath("../Bridge")]
+is_interactable = true
+
+[node name="Cryo Screen" parent="Navigation" unique_id=1657297391 node_paths=PackedStringArray("connected_rooms") instance=ExtResource("11_iotsf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.685204, 0.041781902, 11.461327)
+connected_rooms = [NodePath("../Cryopod Bay")]
+is_interactable = true
+
 [node name="Maint Screen" parent="Navigation" unique_id=579860293 node_paths=PackedStringArray("connected_rooms") instance=ExtResource("11_iotsf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.603203, 0.041781902, 6.9400225)
 connected_rooms = [NodePath("../Maintenance")]
+is_interactable = true
+
+[node name="Wire Screen" parent="Navigation" unique_id=396563198 node_paths=PackedStringArray("connected_rooms") instance=ExtResource("11_iotsf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3144686, 1.5117526, 20.242458)
+connected_rooms = [NodePath("../Engine Room")]
 is_interactable = true
 
 [node name="Bridge" parent="Navigation" unique_id=488614481 node_paths=PackedStringArray("connected_rooms") instance=ExtResource("11_iotsf")]
@@ -598,12 +647,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.705774, 1.5117526, 9.6999
 connected_rooms = [NodePath("../Cryo Screen"), NodePath("../Cryopod Bay")]
 
 [node name="Engine Room" parent="Navigation" unique_id=527721175 node_paths=PackedStringArray("connected_rooms") instance=ExtResource("11_iotsf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5595854, 1.5117526, 16.702576)
-connected_rooms = [NodePath("../Corridor Lo"), NodePath("../Lever")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.502796, 1.5117526, 17.40298)
+connected_rooms = [NodePath("../Corridor Lo"), NodePath("../Lever"), NodePath("../Wire Screen")]
 
 [node name="TerminalCLI" type="CanvasLayer" parent="." unique_id=901959831 node_paths=PackedStringArray("player")]
 script = ExtResource("4_fc0e3")
 player = NodePath("../Player")
+key_tak_stream = ExtResource("14_80cx4")
+enter_beep_stream = ExtResource("15_e8heu")
+enter_beep_db = -15.4
+footstep_stream = ExtResource("16_e8heu")
+ambience_stream = ExtResource("16_rvswv")
+ambience_fade_seconds = 5.035
 
 [node name="FooterPanel" type="PanelContainer" parent="TerminalCLI" unique_id=1460158121]
 offset_right = 40.0

@@ -14,6 +14,5 @@ script = ExtResource("1_tillw")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="spot1" unique_id=2039336235]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 5.2453668e-08, 0, -5.2453668e-08, 0.3, 0, 0, 0)
-visible = false
 mesh = SubResource("PlaneMesh_lc2xo")
 surface_material_override/0 = SubResource("StandardMaterial3D_215e1")
